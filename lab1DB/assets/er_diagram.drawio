@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" agent="Codex">
+  <diagram id="lab1-er" name="Page-1">
+    <mxGraphModel dx="707" dy="376" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="client" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;Client&lt;/b&gt;&lt;hr/&gt;PK client_id&lt;br/&gt;full_name&lt;br/&gt;phone&lt;br/&gt;email&lt;br/&gt;address" vertex="1">
+          <mxGeometry height="160" width="250" x="440" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="device" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;Device&lt;/b&gt;&lt;hr/&gt;PK device_id&lt;br/&gt;FK client_id&lt;br/&gt;device_type&lt;br/&gt;brand&lt;br/&gt;model&lt;br/&gt;serial_number" vertex="1">
+          <mxGeometry height="180" width="250" x="30" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="repairorder" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;RepairOrder&lt;/b&gt;&lt;hr/&gt;PK order_id&lt;br/&gt;FK client_id&lt;br/&gt;FK device_id&lt;br/&gt;FK employee_id&lt;br/&gt;status&lt;br/&gt;problem_description&lt;br/&gt;created_at&lt;br/&gt;completed_at" vertex="1">
+          <mxGeometry height="230" width="250" x="210" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;Payment&lt;/b&gt;&lt;hr/&gt;PK payment_id&lt;br/&gt;FK order_id&lt;br/&gt;payment_date&lt;br/&gt;amount&lt;br/&gt;payment_method&lt;br/&gt;payment_status" vertex="1">
+          <mxGeometry height="180" width="250" x="60" y="1090" as="geometry" />
+        </mxCell>
+        <mxCell id="employee" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;Employee&lt;/b&gt;&lt;hr/&gt;PK employee_id&lt;br/&gt;full_name&lt;br/&gt;position&lt;br/&gt;phone&lt;br/&gt;email" vertex="1">
+          <mxGeometry height="160" width="250" x="970" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="servicecategory" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;ServiceCategory&lt;/b&gt;&lt;hr/&gt;PK category_id&lt;br/&gt;category_name&lt;br/&gt;description" vertex="1">
+          <mxGeometry height="140" width="250" x="750" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="repairservice" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;RepairService&lt;/b&gt;&lt;hr/&gt;PK service_id&lt;br/&gt;FK category_id&lt;br/&gt;service_name&lt;br/&gt;base_price&lt;br/&gt;description" vertex="1">
+          <mxGeometry height="180" width="250" x="550" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="sparepart" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;SparePart&lt;/b&gt;&lt;hr/&gt;PK part_id&lt;br/&gt;part_name&lt;br/&gt;manufacturer&lt;br/&gt;unit_price&lt;br/&gt;stock_quantity" vertex="1">
+          <mxGeometry height="180" width="250" x="510" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="orderservice" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;OrderService&lt;/b&gt;&lt;hr/&gt;PK order_service_id&lt;br/&gt;FK order_id&lt;br/&gt;FK service_id&lt;br/&gt;quantity&lt;br/&gt;actual_price" vertex="1">
+          <mxGeometry height="180" width="250" x="1100" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="orderpart" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;" value="&lt;b&gt;OrderPart&lt;/b&gt;&lt;hr/&gt;PK order_part_id&lt;br/&gt;FK order_id&lt;br/&gt;FK part_id&lt;br/&gt;quantity&lt;br/&gt;actual_price" vertex="1">
+          <mxGeometry height="180" width="250" x="1085" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-client-device" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="device" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-client-order" edge="1" parent="1" source="client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="repairorder" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-device-order" edge="1" parent="1" source="device" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="repairorder" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-employee-order" edge="1" parent="1" source="employee" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="repairorder" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-category-service" edge="1" parent="1" source="servicecategory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="repairservice" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-order-orderservice" edge="1" parent="1" source="repairorder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="orderservice" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-service-orderservice" edge="1" parent="1" source="repairservice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="orderservice" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-order-orderpart" edge="1" parent="1" source="repairorder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="orderpart" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-sparepart-orderpart" edge="1" parent="1" source="sparepart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="orderpart" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-order-payment" edge="1" parent="1" source="repairorder" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;" target="payment" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
