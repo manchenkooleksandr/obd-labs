@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  clientId     Int           @id @default(autoincrement()) @map("client_id")
+  fullName     String        @map("full_name") @db.VarChar(150)
+  phone        String        @db.VarChar(20)
+  email        String        @unique @db.VarChar(120)
+  city         String        @db.VarChar(100)
+  street       String        @db.VarChar(120)
+  building     String        @db.VarChar(20)
+  devices      Device[]
+  repairOrders RepairOrder[]
+
+  @@map("clients")
+}
+
+model DeviceType {
+  deviceTypeId Int      @id @default(autoincrement()) @map("device_type_id")
+  typeName     String   @unique @map("type_name") @db.VarChar(50)
+  devices      Device[]
+
+  @@map("device_types")
+}
+
+model Device {
+  deviceId      Int           @id @default(autoincrement()) @map("device_id")
+  clientId      Int           @map("client_id")
+  deviceTypeId  Int           @map("device_type_id")
+  brand         String        @db.VarChar(80)
+  model         String        @db.VarChar(100)
+  serialNumber  String        @unique @map("serial_number") @db.VarChar(100)
+  client        Client        @relation(fields: [clientId], references: [clientId])
+  deviceType    DeviceType    @relation(fields: [deviceTypeId], references: [deviceTypeId])
+  repairOrders  RepairOrder[]
+
+  @@map("devices")
+}
+
+model EmployeePosition {
+  positionId   Int        @id @default(autoincrement()) @map("position_id")
+  positionName String     @unique @map("position_name") @db.VarChar(80)
+  employees    Employee[]
+
+  @@map("employee_positions")
+}
+
+model Employee {
+  employeeId    Int              @id @default(autoincrement()) @map("employee_id")
+  fullName      String           @map("full_name") @db.VarChar(150)
+  positionId    Int              @map("position_id")
+  phone         String           @db.VarChar(20)
+  email         String           @unique @db.VarChar(120)
+  position      EmployeePosition @relation(fields: [positionId], references: [positionId])
+  repairOrders  RepairOrder[]
+
+  @@map("employees")
+}
+
+model ServiceCategory {
+  categoryId     Int             @id @default(autoincrement()) @map("category_id")
+  categoryName   String          @unique @map("category_name") @db.VarChar(100)
+  description    String?
+  repairServices RepairService[]
+
+  @@map("service_categories")
+}
+
+model RepairService {
+  serviceId      Int             @id @default(autoincrement()) @map("service_id")
+  categoryId     Int             @map("category_id")
+  serviceName    String          @unique @map("service_name") @db.VarChar(120)
+  basePrice      Decimal         @map("base_price") @db.Decimal(10, 2)
+  description    String?
+  category       ServiceCategory @relation(fields: [categoryId], references: [categoryId])
+  orderServices  OrderService[]
+
+  @@map("repair_services")
+}
+
+model SparePart {
+  partId        Int         @id @default(autoincrement()) @map("part_id")
+  partName      String      @unique @map("part_name") @db.VarChar(120)
+  manufacturer  String      @db.VarChar(120)
+  unitPrice     Decimal     @map("unit_price") @db.Decimal(10, 2)
+  stockQuantity Int         @default(0) @map("stock_quantity")
+  orderParts    OrderPart[]
+
+  @@map("spare_parts")
+}
+
+model OrderStatus {
+  statusId     Int           @id @default(autoincrement()) @map("status_id")
+  statusName   String        @unique @map("status_name") @db.VarChar(30)
+  repairOrders RepairOrder[]
+
+  @@map("order_statuses")
+}
+
+model RepairOrder {
+  orderId             Int            @id @default(autoincrement()) @map("order_id")
+  clientId            Int            @map("client_id")
+  deviceId            Int            @map("device_id")
+  employeeId          Int            @map("employee_id")
+  statusId            Int            @map("status_id")
+  problemDescription  String         @map("problem_description")
+  createdAt           DateTime       @default(now()) @map("created_at") @db.Timestamp(6)
+  completedAt         DateTime?      @map("completed_at") @db.Timestamp(6)
+  client              Client         @relation(fields: [clientId], references: [clientId])
+  device              Device         @relation(fields: [deviceId], references: [deviceId])
+  employee            Employee       @relation(fields: [employeeId], references: [employeeId])
+  status              OrderStatus    @relation(fields: [statusId], references: [statusId])
+  orderServices       OrderService[]
+  orderParts          OrderPart[]
+  payments            Payment[]
+
+  @@map("repair_orders")
+}
+
+model OrderService {
+  orderServiceId Int           @id @default(autoincrement()) @map("order_service_id")
+  orderId        Int           @map("order_id")
+  serviceId      Int           @map("service_id")
+  quantity       Int           @default(1)
+  actualPrice    Decimal       @map("actual_price") @db.Decimal(10, 2)
+  order          RepairOrder   @relation(fields: [orderId], references: [orderId])
+  service        RepairService @relation(fields: [serviceId], references: [serviceId])
+
+  @@unique([orderId, serviceId])
+  @@map("order_services")
+}
+
+model OrderPart {
+  orderPartId Int         @id @default(autoincrement()) @map("order_part_id")
+  orderId     Int         @map("order_id")
+  partId      Int         @map("part_id")
+  quantity    Int         @default(1)
+  actualPrice Decimal     @map("actual_price") @db.Decimal(10, 2)
+  order       RepairOrder @relation(fields: [orderId], references: [orderId])
+  part        SparePart   @relation(fields: [partId], references: [partId])
+
+  @@unique([orderId, partId])
+  @@map("order_parts")
+}
+
+model PaymentMethod {
+  paymentMethodId Int       @id @default(autoincrement()) @map("payment_method_id")
+  methodName      String    @unique @map("method_name") @db.VarChar(30)
+  payments        Payment[]
+
+  @@map("payment_methods")
+}
+
+model PaymentStatus {
+  paymentStatusId Int       @id @default(autoincrement()) @map("payment_status_id")
+  statusName      String    @unique @map("status_name") @db.VarChar(20)
+  payments        Payment[]
+
+  @@map("payment_statuses")
+}
+
+model Payment {
+  paymentId        Int           @id @default(autoincrement()) @map("payment_id")
+  orderId          Int           @map("order_id")
+  paymentDate      DateTime      @map("payment_date") @db.Date
+  amount           Decimal       @db.Decimal(10, 2)
+  paymentMethodId  Int           @map("payment_method_id")
+  paymentStatusId  Int           @map("payment_status_id")
+  order            RepairOrder   @relation(fields: [orderId], references: [orderId])
+  paymentMethod    PaymentMethod @relation(fields: [paymentMethodId], references: [paymentMethodId])
+  paymentStatus    PaymentStatus @relation(fields: [paymentStatusId], references: [paymentStatusId])
+
+  @@map("payments")
+}

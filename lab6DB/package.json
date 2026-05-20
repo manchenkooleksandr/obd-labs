@@ -1,0 +1,19 @@
+{
+  "name": "lab6db-prisma-service-center",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name initial_normalized_service_center",
+    "db:seed": "prisma db execute --file prisma/seed.sql --schema prisma/schema.prisma",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "check": "node scripts/check-client.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.9.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.9.0"
+  }
+}
